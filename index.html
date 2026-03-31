@@ -1,0 +1,75 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyClass Lab</title>
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    window.APP_CONFIG = {
+      requireAuth: false,
+      authProvider: "none",
+      auditLogEndpoint: "",
+      appName: "PyClass Lab"
+    };
+  </script>
+  <script defer src="./vendor/ace/ace.js"></script>
+  <script defer src="./vendor/ace/ext-language_tools.min.js"></script>
+  <script defer src="./vendor/pyodide/pyodide.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+
+  <div id="authGate" class="auth-gate hidden">
+    <div class="auth-card">
+      <h1>Access Required</h1>
+      <p>This class environment is restricted to registered students.</p>
+      <p>Sign in through your school portal, then refresh this page.</p>
+    </div>
+  </div>
+
+  <main id="app" class="layout hidden">
+    <aside class="sidebar">
+      <div class="panel-title">Explorer</div>
+      <div class="sidebar-actions">
+        <button id="newFileBtn" class="btn tiny">+ File</button>
+        <button id="newFolderBtn" class="btn tiny">+ Folder</button>
+      </div>
+      <ul id="fileTree" class="tree"></ul>
+    </aside>
+
+    <section class="editor-zone">
+      <header class="toolbar">
+        <div class="title-wrap">
+          <h1>PyClass Lab</h1>
+          <span id="activeFileLabel" class="active-file">No file selected</span>
+        </div>
+        <div class="controls">
+          <button id="runBtn" class="btn primary">Run</button>
+          <button id="saveBtn" class="btn">Save</button>
+          <button id="loadBtn" class="btn">Load</button>
+          <button id="deleteBtn" class="btn danger">Delete</button>
+          <input id="importInput" type="file" accept="application/json" class="hidden" />
+        </div>
+      </header>
+
+      <div id="editor" class="editor"></div>
+
+      <section class="output-panel">
+        <div class="output-header">
+          <span>Output</span>
+          <button id="clearOutputBtn" class="btn tiny">Clear</button>
+        </div>
+        <pre id="output" class="output"></pre>
+        <div class="stdin-row">
+          <input id="stdinInput" type="text" placeholder="stdin line (used by input())" />
+          <button id="sendInputBtn" class="btn tiny">Send Input</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
